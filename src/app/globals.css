@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ───────────────────────────────────────────────
+   DengarDulu — Warm Editorial Design System
+   Typography: Sofia Sans
+   Canvas: warm cream (#F3F0EE), pill/stadium shapes
+   ─────────────────────────────────────────────── */
+
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-sofia), Sofia Sans, Arial, sans-serif;
+  --font-heading: var(--font-sofia), Sofia Sans, Arial, sans-serif;
+  --font-mono: var(--font-inter), Inter, ui-monospace, monospace;
+
+  /* Brand palette */
+  --color-canvas: #F3F0EE;
+  --color-lifted: #FCFBFA;
+  --color-ink: #141413;
+  --color-charcoal: #262627;
+  --color-slate: #696969;
+  --color-granite: #555555;
+  --color-taupe: #D1CDC7;
+  --color-bone: #F4F4F4;
+  --color-signal: #CF4500;
+  --color-signal-light: #F37338;
+  --color-clay: #9A3A0A;
+  --color-linkblue: #3860BE;
+  --color-mc-red: #EB001B;
+  --color-mc-yellow: #F79E1B;
+
+  /* Semantic aliases — used by shadcn-style components */
+  --color-background: #F3F0EE;
+  --color-foreground: #141413;
+  --color-card: #FCFBFA;
+  --color-card-foreground: #141413;
+  --color-primary: #141413;
+  --color-primary-foreground: #F3F0EE;
+  --color-secondary: #FFFFFF;
+  --color-secondary-foreground: #141413;
+  --color-muted: #D1CDC7;
+  --color-muted-foreground: #696969;
+  --color-accent: #F37338;
+  --color-accent-foreground: #FFFFFF;
+  --color-destructive: #EB001B;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: rgba(20, 20, 19, 0.12);
+  --color-input: rgba(20, 20, 19, 0.5);
+  --color-ring: #141413;
+  --color-success: #0A7A3D;
+  --color-warning: #CF4500;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 40px;
+  --radius-xl: 999px;
+  --radius-full: 9999px;
+  --radius-pill: 999px;
+  --radius-stadium: 40px;
+  --radius-button: 20px;
+
+  /* Shadows (atmospheric, never hard drop) */
+  --shadow-pill: 0 4px 24px 0 rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 24px 48px 0 rgba(0, 0, 0, 0.08);
+  --shadow-feature: 0 70px 110px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ───────────────────────────────────────────────
+   Base layer
+   ─────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 450;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  h1 {
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1;
+  }
+  h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    line-height: 1.22;
+  }
+  h3 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  * {
+    border-color: var(--color-border);
+  }
+  *:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Utility classes — component primitives
+   ─────────────────────────────────────────────── */
+
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-signal);
+}
+
+.stadium-card {
+  background: var(--color-lifted);
+  border-radius: var(--radius-stadium);
+  padding: 32px;
+  border: 1px solid var(--color-border);
+}
+
+.pill-card {
+  background: var(--color-lifted);
+  border-radius: var(--radius-pill);
+  padding: 20px 32px;
+  border: 1px solid var(--color-border);
+}
+
+.floating-nav {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-pill);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-pill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: calc(100% - 24px);
+  max-width: 1100px;
+}
+
+:root {
+  --nav-height: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .floating-nav {
+    top: 24px;
+    padding: 14px 28px;
+    gap: 32px;
+    width: calc(100% - 48px);
+  }
+  :root {
+    --nav-height: 4rem;
+  }
+}
+
+/* Decorative orbital arc */
+.orbital {
+  position: absolute;
+  pointer-events: none;
+  stroke: var(--color-signal-light);
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.6;
+}
+
+/* Ghost watermark text (cream on cream) */
+.ghost-watermark {
+  color: #E8E2DA;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Satellite circular CTA (docks on circle portraits) */
+.satellite {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 56px;
+  height: 56px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-pill);
+  transform: translate(30%, 30%);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.satellite:hover { transform: translate(30%, 30%) scale(1.05); }
+
+/* Status dot for agent stepper */
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+
+/* Spinner animation (fallback if tw-animate-css missing) */
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin 1.2s linear infinite; }
+
+/* Portrait step offset — only on desktop */
+@media (min-width: 768px) {
+  .portrait-step {
+    margin-top: var(--portrait-offset, 0px);
+  }
+}
+
+/* Elderly mode — larger text for main content areas only */
+[data-elderly='true'] {
+  --font-size-base: 17px;
+  --font-size-lg: 19px;
+  --font-size-heading: 26px;
+}
+
+@media (min-width: 640px) {
+  [data-elderly='true'] {
+    --font-size-base: 19px;
+    --font-size-lg: 22px;
+    --font-size-heading: 32px;
+  }
+}
+
+[data-elderly='true'] h1,
+[data-elderly='true'] h2,
+[data-elderly='true'] h3 {
+  font-size: var(--font-size-heading);
+  line-height: 1.3;
+}
+
+[data-elderly='true'] main p,
+[data-elderly='true'] main li,
+[data-elderly='true'] main blockquote {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+[data-elderly='true'] main [data-slot="button"],
+[data-elderly='true'] main button:not([data-slot="badge"]) {
+  min-height: 48px;
+  font-size: var(--font-size-lg);
+}
+
+@media (min-width: 640px) {
+  [data-elderly='true'] main [data-slot="button"],
+  [data-elderly='true'] main button:not([data-slot="badge"]) {
+    min-height: 56px;
+  }
+}

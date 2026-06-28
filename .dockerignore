@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env
+.env.*.local
+*-sa.json
+service-account*.json
+docs
+tests
+scripts
+README.md
+.vscode
+.idea
+coverage

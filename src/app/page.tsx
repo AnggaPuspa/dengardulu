@@ -1,0 +1,358 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { ArrowRight, Shield, Waves, MessageCircleQuestion, PhoneCall, ExternalLink } from 'lucide-react';
+import { messages, Lang } from '@/i18n/messages';
+import { NavBar } from '@/components/NavBar';
+import { AgeOnboarding } from '@/components/AgeOnboarding';
+import { Walkthrough } from '@/components/Walkthrough';
+import { homepageSteps } from '@/lib/walkthrough-steps';
+import { Button } from '@/components/ui/button';
+
+export default function Home() {
+  const [lang, setLang] = useState<Lang>('id');
+  const t = messages[lang];
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <NavBar lang={lang} onLangChange={setLang} />
+
+      <AgeOnboarding lang={lang} onComplete={() => {}} />
+      <Walkthrough steps={homepageSteps} lang={lang} storageKey="dengardulu_tour_home" />
+
+      <main id="main-content" className="flex-1 pb-24" style={{ paddingTop: 'calc(var(--nav-height) + 1rem)' }}>
+        {/* ───────── HERO STADIUM ───────── */}
+        <section id="hero" className="px-6 mb-32">
+          <div className="max-w-[1280px] mx-auto">
+            <div className="relative rounded-[40px] bg-[var(--color-ink)] overflow-hidden min-h-[560px] md:min-h-[620px]">
+              {/* Soundwave ambient backdrop */}
+              <SoundwaveBackdrop />
+
+              <div className="relative z-10 h-full flex flex-col justify-between px-8 md:px-16 py-12 md:py-20 min-h-[560px] md:min-h-[620px]">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--color-signal)]/15 border border-[var(--color-signal)]/30 mb-8">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-signal-light)]" />
+                    <span className="text-[12px] font-bold tracking-[0.04em] uppercase text-[var(--color-signal-light)]">
+                      Keamanan Digital · Anti-Penipuan
+                    </span>
+                  </div>
+                  <h1 className="text-[var(--color-canvas)] max-w-3xl">
+                    {t.hero_headline}
+                  </h1>
+                  <p className="mt-6 text-[var(--color-taupe)] max-w-xl text-[18px] leading-[1.5]">
+                    {t.hero_sub}
+                  </p>
+                  <div className="mt-10 flex flex-wrap gap-3">
+                    <Button
+                      variant="ink-pill"
+                      size="pill"
+                      nativeButton={false}
+                      data-tour="cta-check"
+                      className="bg-[var(--color-canvas)] text-[var(--color-ink)] border-[var(--color-canvas)]"
+                      render={<Link href="/analyze" />}
+                    >
+                      {t.cta_check_now}
+                      <ArrowRight size={18} />
+                    </Button>
+                    <Button
+                      variant="outline-pill"
+                      size="pill"
+                      nativeButton={false}
+                      className="bg-transparent text-[var(--color-canvas)] border-[var(--color-canvas)]/40"
+                      render={<a href="#how" />}
+                    >
+                      How it works
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Stats strip at bottom of hero */}
+                <div className="mt-12 md:mt-0 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 pt-12 border-t border-white/10">
+                  <Stat label={t.stat_cases} emphasis="Marak" />
+                  <Stat label={t.stat_losses} emphasis="Miliaran Rp" />
+                  <Stat label={t.stat_warning} emphasis="—" subtle />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── GHOST WATERMARK SECTION HEADER ───────── */}
+        <section id="how" data-tour="how-section" className="relative px-6 py-20 overflow-hidden">
+          <div className="ghost-watermark absolute top-4 left-1/2 -translate-x-1/2 text-[140px] md:text-[220px] whitespace-nowrap -z-10">
+            {lang === 'id' ? 'CARA KERJA' : 'HOW IT WORKS'}
+          </div>
+          <div className="max-w-[1200px] mx-auto text-center mb-16 pt-24">
+            <div className="eyebrow justify-center mb-5">
+              <span>{lang === 'id' ? 'Proses' : 'Process'}</span>
+            </div>
+            <h2 className="max-w-3xl mx-auto">
+              {lang === 'id'
+                ? 'Tiga langkah. Lima belas detik. Satu keputusan aman.'
+                : 'Three steps. Fifteen seconds. One safe decision.'}
+            </h2>
+          </div>
+
+          {/* Asymmetric constellation with orbital arc */}
+          <div className="max-w-[1200px] mx-auto relative">
+            <svg className="absolute top-20 left-0 w-full h-[600px] pointer-events-none -z-10 hidden md:block" viewBox="0 0 1200 600" preserveAspectRatio="none">
+              <path d="M 180 340 Q 600 60 1020 340" fill="none" stroke="var(--color-signal-light)" strokeWidth="1" strokeDasharray="4,8" opacity="0.55" />
+            </svg>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+              <Portrait
+                icon={<Waves size={56} strokeWidth={1.5} />}
+                eyebrow="01"
+                title={t.feat_1_title}
+                desc={t.feat_1_desc}
+                tone="cream"
+                offset={0}
+              />
+              <Portrait
+                icon={<Shield size={56} strokeWidth={1.5} />}
+                eyebrow="02"
+                title={t.feat_2_title}
+                desc={t.feat_2_desc}
+                tone="orange"
+                offset={100}
+              />
+              <Portrait
+                icon={<MessageCircleQuestion size={56} strokeWidth={1.5} />}
+                eyebrow="03"
+                title={t.feat_3_title}
+                desc={t.feat_3_desc}
+                tone="ink"
+                offset={40}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── IMPACT STRIP ───────── */}
+        <section id="impact" className="px-6 py-24">
+          <div className="max-w-[1200px] mx-auto">
+            <div className="rounded-[40px] bg-[var(--color-lifted)] p-10 md:p-16 border border-[var(--color-border)]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                  <div className="eyebrow mb-4">
+                    <span>{lang === 'id' ? 'Dampak' : 'Impact'}</span>
+                  </div>
+                  <h2 className="mb-6">
+                    {lang === 'id'
+                      ? 'Dibuat khusus untuk konteks Indonesia.'
+                      : 'Built specifically for Indonesia.'}
+                  </h2>
+                  <p className="text-[var(--color-slate)] text-[17px] leading-[1.5] max-w-lg">
+                    {lang === 'id'
+                      ? 'Mengerti Bahasa Indonesia, Inggris, dan campuran keduanya. Dilatih dengan pola penipuan lokal dan didukung saluran resmi Polri, OJK, serta Kominfo.'
+                      : 'Understands Indonesian, English and code-mix. Trained on local scam patterns and backed by Polri, OJK and Kominfo channels.'}
+                  </p>
+                </div>
+                <div className="space-y-4">
+                  <HotlineRow icon="OJK" label="Kontak Pengaduan Keuangan" number="157" />
+                  <HotlineRow icon="KOMINFO" label="Aduan Nomor Penipuan (BRTI)" number="159" />
+                  <HotlineRow icon="POLISI" label="Layanan Darurat" number="110" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── CTA STRIP ───────── */}
+        <section className="px-6 py-16">
+          <div className="max-w-[1200px] mx-auto text-center">
+            <h2 className="mb-6 max-w-2xl mx-auto">
+              {t.tagline}
+            </h2>
+            <p className="text-[var(--color-slate)] mb-8 max-w-xl mx-auto">
+              {lang === 'id'
+                ? 'Mulai analisis pesan suara Anda sekarang. Gratis. Tanpa login.'
+                : 'Analyze your voice note now. Free. No login required.'}
+            </p>
+            <Button variant="ink-pill" size="pill" nativeButton={false} render={<Link href="/analyze" />}>
+              {t.cta_check_now}
+              <ArrowRight size={18} />
+            </Button>
+          </div>
+        </section>
+      </main>
+
+      {/* ───────── DARK FOOTER ───────── */}
+      <footer className="bg-[var(--color-ink)] text-white pt-20 pb-16 px-6 md:px-12">
+        <div className="max-w-[1200px] mx-auto">
+          <h2 className="text-white mb-16 max-w-2xl">
+            {lang === 'id'
+              ? 'Dengar dulu. Jawab kemudian. Tetap aman.'
+              : "Listen first. Answer wisely. Stay safe next."}
+          </h2>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
+            <FooterCol title="Product">
+              <FooterLink href="/analyze">Analyze Audio</FooterLink>
+              <FooterLink href="#how">How it works</FooterLink>
+              <FooterLink href="#impact">Impact</FooterLink>
+            </FooterCol>
+            <FooterCol title="Cek Penipuan">
+              <FooterLink href="https://cekrekening.id" external>cekrekening.id</FooterLink>
+              <FooterLink href="https://www.kredibel.com" external>Kredibel.com</FooterLink>
+              <FooterLink href="https://aduannomor.id" external>Aduan Nomor (BRTI)</FooterLink>
+            </FooterCol>
+            <FooterCol title="Built with">
+              <FooterLink href="https://www.alibabacloud.com/product/modelstudio" external>Qwen (Model Studio)</FooterLink>
+              <FooterLink href="https://supabase.com" external>Supabase</FooterLink>
+              <FooterLink href="https://github.com/openai/whisper" external>Whisper (self-hosted)</FooterLink>
+            </FooterCol>
+            <FooterCol title="Hotlines">
+              <FooterLink href="tel:157">OJK · 157</FooterLink>
+              <FooterLink href="tel:159">Kominfo/BRTI · 159</FooterLink>
+              <FooterLink href="tel:110">Polisi · 110</FooterLink>
+            </FooterCol>
+          </div>
+
+          <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <p className="text-[13px] text-white/50 max-w-2xl leading-[1.5]">
+              {t.footer_disclaimer}
+            </p>
+            <div className="flex items-center gap-4 shrink-0">
+              <div className="px-5 py-2 rounded-full border border-white/40 text-[13px]">
+                {t.footer_built}
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+/* ─────────────────── Subcomponents ─────────────────── */
+
+function Stat({ label, emphasis, subtle }: { label: string; emphasis: string; subtle?: boolean }) {
+  return (
+    <div>
+      <div className={`text-[52px] md:text-[64px] font-medium leading-none tracking-[-0.03em] ${subtle ? 'text-[var(--color-signal-light)]' : 'text-[var(--color-canvas)]'}`}>
+        {emphasis}
+      </div>
+      <div className="mt-3 text-[15px] text-[var(--color-taupe)] leading-[1.4]">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+function Portrait({
+  icon,
+  eyebrow,
+  title,
+  desc,
+  tone,
+  offset,
+}: {
+  icon: React.ReactNode;
+  eyebrow: string;
+  title: string;
+  desc: string;
+  tone: 'cream' | 'orange' | 'ink';
+  offset: number;
+}) {
+  const bgMap = {
+    cream: 'bg-[var(--color-lifted)] text-[var(--color-ink)] border-[var(--color-border)]',
+    orange: 'bg-[var(--color-signal-light)] text-white border-transparent',
+    ink: 'bg-[var(--color-ink)] text-[var(--color-canvas)] border-transparent',
+  };
+
+  return (
+    <div className="portrait-step relative flex flex-col items-center text-center" style={{ '--portrait-offset': `${offset}px` } as React.CSSProperties}>
+      <div className={`relative w-[180px] h-[180px] md:w-[260px] md:h-[260px] rounded-full flex items-center justify-center border ${bgMap[tone]}`}>
+        {icon}
+        <div className="satellite">
+          <ArrowRight size={20} className="text-[var(--color-ink)]" />
+        </div>
+      </div>
+      <div className="eyebrow mt-8 mb-3">
+        <span>{eyebrow}</span>
+      </div>
+      <h3 className="mb-3 max-w-[280px]">{title}</h3>
+      <p className="text-[15px] text-[var(--color-slate)] max-w-[300px] leading-[1.5]">
+        {desc}
+      </p>
+    </div>
+  );
+}
+
+function HotlineRow({ icon, label, number }: { icon: string; label: string; number: string }) {
+  return (
+    <a
+      href={`tel:${number.replace(/[^0-9+]/g, '')}`}
+      className="flex items-center gap-4 px-5 py-4 rounded-[16px] bg-[var(--color-canvas)] border border-[var(--color-border)] hover:border-[var(--color-ink)] transition-colors"
+    >
+      <div className="w-10 h-10 rounded-full bg-[var(--color-ink)] text-[var(--color-canvas)] flex items-center justify-center shrink-0">
+        <PhoneCall size={15} />
+      </div>
+      <div className="min-w-0">
+        <div className="text-[11px] font-bold tracking-[0.04em] uppercase text-[var(--color-slate)]">{icon}</div>
+        <div className="text-[14px] font-medium leading-[1.3]">{label}</div>
+        <div className="text-[14px] font-semibold tracking-tight text-[var(--color-ink)] mt-0.5">{number}</div>
+      </div>
+    </a>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <span className="text-[12px] font-bold tracking-[0.04em] uppercase text-white/40">{title}</span>
+      {children}
+    </div>
+  );
+}
+
+function FooterLink({ href, children, external }: { href: string; children: React.ReactNode; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      className="text-[14px] font-[450] text-white/80 hover:text-[var(--color-signal-light)] transition-colors inline-flex items-center gap-1"
+    >
+      {children}
+      {external && <ExternalLink size={11} className="opacity-60" />}
+    </a>
+  );
+}
+
+function SoundwaveBackdrop() {
+  return (
+    <svg
+      className="absolute inset-0 w-full h-full opacity-20"
+      viewBox="0 0 1200 600"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="wave-gradient" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#F37338" stopOpacity="0.8" />
+          <stop offset="50%" stopColor="#F37338" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#F37338" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {Array.from({ length: 40 }).map((_, i) => {
+        const x = 30 + i * 30;
+        const h = Math.round(80 + Math.sin(i * 0.45) * 120 + Math.cos(i * 1.2) * 60);
+        const y = Math.round(300 - h / 2);
+        return (
+          <rect
+            key={i}
+            x={x}
+            y={y}
+            width="6"
+            height={h}
+            rx="3"
+            fill="url(#wave-gradient)"
+          />
+        );
+      })}
+    </svg>
+  );
+}
